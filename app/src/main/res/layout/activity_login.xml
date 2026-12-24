@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#101014"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="48dp"
+        android:gravity="center_horizontal">
+
+        <ImageView
+            android:layout_width="360dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:maxHeight="200dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/sloth_tv_logo"
+            android:contentDescription="@string/app_name"
+            android:paddingBottom="4dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/app_name"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.02"
+            android:paddingBottom="6dp" />
+
+        <TextView
+            android:layout_width="420dp"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:text="Sign in with the details from your TV service. A short setup follows. No channels are included."
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:paddingBottom="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Sign in with Xtream Codes"
+            android:textColor="#9AA0A6"
+            android:textSize="16sp"
+            android:paddingBottom="16dp" />
+
+        <EditText
+            android:id="@+id/host"
+            android:layout_width="420dp"
+            android:layout_height="wrap_content"
+            android:hint="Server URL (http://host:port)"
+            android:inputType="textUri"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#6A6F78"
+            android:background="@drawable/field_bg"
+            android:padding="14dp"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/username"
+            android:layout_width="420dp"
+            android:layout_height="wrap_content"
+            android:hint="Username"
+            android:inputType="textNoSuggestions|textVisiblePassword"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#6A6F78"
+            android:background="@drawable/field_bg"
+            android:padding="14dp"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/password"
+            android:layout_width="420dp"
+            android:layout_height="wrap_content"
+            android:hint="Password"
+            android:inputType="textNoSuggestions|textVisiblePassword"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#6A6F78"
+            android:background="@drawable/field_bg"
+            android:padding="14dp"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/loginXtream"
+            android:layout_width="420dp"
+            android:layout_height="wrap_content"
+            android:text="Sign in"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/row_focus_bg"
+            android:layout_marginBottom="28dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="— or load an M3U playlist —"
+            android:textColor="#6A6F78"
+            android:textSize="14sp"
+            android:layout_marginBottom="16dp" />
+
+        <EditText
+            android:id="@+id/playlistUrl"
+            android:layout_width="420dp"
+            android:layout_height="wrap_content"
+            android:hint="M3U playlist URL"
+            android:inputType="textUri"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#6A6F78"
+            android:background="@drawable/field_bg"
+            android:padding="14dp"
+            android:layout_marginBottom="12dp" />
+
+        <EditText
+            android:id="@+id/epgUrl"
+            android:layout_width="420dp"
+            android:layout_height="wrap_content"
+            android:hint="XMLTV EPG URL (optional)"
+            android:inputType="textUri"
+            android:textColor="#FFFFFF"
+            android:textColorHint="#6A6F78"
+            android:background="@drawable/field_bg"
+            android:padding="14dp"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/loginM3u"
+            android:layout_width="420dp"
+            android:layout_height="wrap_content"
+            android:text="Load playlist"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/row_focus_bg"
+            android:layout_marginBottom="16dp" />
+
+        <TextView
+            android:id="@+id/status"
+            android:layout_width="420dp"
+            android:layout_height="wrap_content"
+            android:textColor="#FF6B6B"
+            android:textSize="14sp"
+            android:gravity="center"
+            android:layout_marginBottom="12dp" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="— or start from a backup —"
+            android:textColor="#6A6F78"
+            android:textSize="14sp"
+            android:layout_marginBottom="16dp" />
+
+        <Button
+            android:id="@+id/restoreBackup"
+            android:layout_width="420dp"
+            android:layout_height="wrap_content"
+            android:text="Restore backup"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/row_focus_bg" />
+    </LinearLayout>
+</ScrollView>

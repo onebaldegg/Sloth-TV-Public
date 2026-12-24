@@ -1,0 +1,22 @@
+# build output and machine settings
+.gradle/
+.idea/
+build/
+app/build/
+local.properties
+*.apk
+# never record signing keys or app data
+*.keystore
+*.jks
+*.pem
+*.p12
+keystore.properties
+.env
+*.slothbackup
+*.hprof
+*.tar
+*.db
+# large reference pictures and videos: kept on disk, not in history
+reference/
+
+gradle.lockfile

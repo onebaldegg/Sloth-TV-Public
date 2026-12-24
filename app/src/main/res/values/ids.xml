@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Holds the action to run when OK is held on a guide cell. -->
+    <item name="tag_long_press" type="id" />
+    <!-- Pixel offset of a guide cell from the start of its row (used to keep focus when a row is rebuilt). -->
+    <item name="tag_cell_left" type="id" />
+</resources>

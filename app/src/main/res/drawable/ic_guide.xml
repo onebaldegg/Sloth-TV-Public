@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TV guide: a screen with a time header, a channel column and program blocks. Outline style so every part stays distinct. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.7"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M4.5,3.5 H19.5 A2,2 0 0 1 21.5,5.5 V18.5 A2,2 0 0 1 19.5,20.5 H4.5 A2,2 0 0 1 2.5,18.5 V5.5 A2,2 0 0 1 4.5,3.5 Z" />
+    <path
+        android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.7"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M2.5,8.5 H21.5 M8.5,8.5 V20.5 M11.8,12.4 H18.2 M11.8,16.4 H15.6 M4.6,12.4 H6.3 M4.6,16.4 H6.3" />
+</vector>

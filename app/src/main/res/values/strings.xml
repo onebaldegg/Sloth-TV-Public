@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Sloth TV</string>
+    <string name="loading">Loading channels…</string>
+    <string name="load_failed">Could not load: %1$s</string>
+</resources>

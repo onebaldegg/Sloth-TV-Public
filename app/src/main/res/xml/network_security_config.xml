@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Providers are reached by the address the user typed, often plain http, so clear text stays allowed. Certificates added by
+  the user or by other apps are not trusted: secure connections (the AI services, channel logos) only trust the system's.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="58dp"
+    android:orientation="horizontal"
+    android:paddingTop="2dp"
+    android:paddingBottom="2dp">
+
+    <!-- Channel number + logo + name (214dp total; the program lane scrolls beside it) -->
+    <TextView
+        android:id="@+id/rowNumber"
+        android:layout_width="38dp"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical|end"
+        android:paddingEnd="6dp"
+        android:textSize="13sp" />
+
+    <ImageView
+        android:id="@+id/rowLogo"
+        android:layout_width="48dp"
+        android:layout_height="match_parent"
+        android:paddingTop="6dp"
+        android:paddingBottom="6dp"
+        android:scaleType="fitCenter"
+        android:contentDescription="@null" />
+
+    <TextView
+        android:id="@+id/rowChannel"
+        android:layout_width="128dp"
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:paddingStart="6dp"
+        android:paddingEnd="6dp"
+        android:maxLines="2"
+        android:ellipsize="end"
+        android:textStyle="bold"
+        android:textSize="13sp" />
+
+    <com.example.livetv.ui.epg.SyncHorizontalScrollView
+        android:id="@+id/rowScroll"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/rowPrograms"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:orientation="horizontal" />
+    </com.example.livetv.ui.epg.SyncHorizontalScrollView>
+</LinearLayout>

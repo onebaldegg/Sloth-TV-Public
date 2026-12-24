@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One recording: the details (OK = play), then Play and Delete. Right/Left on the remote move between them. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingBottom="6dp">
+
+    <LinearLayout
+        android:id="@+id/recMain"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:padding="16dp"
+        android:background="@drawable/row_focus_bg"
+        android:focusable="true"
+        android:clickable="true"
+        android:nextFocusRight="@+id/recPlay">
+
+        <TextView
+            android:id="@+id/recTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/recSubtitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#B0B6BE"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/recPlay"
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:padding="14dp"
+        android:text="PLAY"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:background="@drawable/row_focus_bg"
+        android:stateListAnimator="@null"
+        android:nextFocusLeft="@+id/recMain"
+        android:nextFocusRight="@+id/recDelete" />
+
+    <Button
+        android:id="@+id/recDelete"
+        android:layout_width="120dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:padding="14dp"
+        android:text="DELETE"
+        android:textColor="#FF6B6B"
+        android:textStyle="bold"
+        android:background="@drawable/row_focus_bg"
+        android:stateListAnimator="@null"
+        android:nextFocusLeft="@+id/recPlay" />
+</LinearLayout>

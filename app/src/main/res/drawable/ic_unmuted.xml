@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Speaker with sound waves, no cross: sound is on. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M3,9 H7 L12,4.5 V19.5 L7,15 H3 Z M15.5,9 C16.9,10.6 16.9,13.4 15.5,15 M18.3,6.5 C21.2,9.6 21.2,14.4 18.3,17.5" />
+</vector>

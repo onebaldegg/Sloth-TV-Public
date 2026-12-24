@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple original vector so the project builds without raster launcher assets.
+     Replace with your own icon/banner before release. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <path
+        android:fillColor="#101014"
+        android:pathData="M0,0h320v180h-320z" />
+    <path
+        android:fillColor="#2A6FF0"
+        android:pathData="M96,66h128a8,8 0 0 1 8,8v44a8,8 0 0 1 -8,8h-128a8,8 0 0 1 -8,-8v-44a8,8 0 0 1 8,-8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M148,82l28,14l-28,14z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M150,140h20l-6,14h-8z" />
+</vector>

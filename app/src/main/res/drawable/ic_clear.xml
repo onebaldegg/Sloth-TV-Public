@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Clear: a trash can drawn as an outline (lid, handle, body, two slots). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path
+        android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="1.7"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M3.5,6.5 H20.5 M9,6.5 V4 A0.8,0.8 0 0 1 9.8,3.2 H14.2 A0.8,0.8 0 0 1 15,4 V6.5 M5.8,6.5 L6.7,19.4 A1.8,1.8 0 0 0 8.5,21 H15.5 A1.8,1.8 0 0 0 17.3,19.4 L18.2,6.5 M10,10.5 V16.8 M14,10.5 V16.8" />
+</vector>

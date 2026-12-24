@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/recRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#00000000">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="24dp">
+
+        <TextView
+            android:id="@+id/recHeading"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Recordings"
+            android:textColor="#FFFFFF"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/tabRecorded"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:padding="12dp"
+            android:text="RECORDED"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/row_focus_bg"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/tabScheduled"
+            android:layout_width="160dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:padding="12dp"
+            android:text="SCHEDULED"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/row_focus_bg"
+            android:stateListAnimator="@null" />
+
+        <Button
+            android:id="@+id/newTimed"
+            android:layout_width="200dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="24dp"
+            android:padding="12dp"
+            android:text="+ SET A TIME"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/row_focus_bg"
+            android:stateListAnimator="@null" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <com.example.livetv.ui.NavRecyclerView
+            android:id="@+id/recordingList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:paddingBottom="24dp"
+            android:clipToPadding="false" />
+
+        <TextView
+            android:id="@+id/empty"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:text="No recordings yet"
+            android:textColor="#9AA0A6"
+            android:textSize="16sp"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

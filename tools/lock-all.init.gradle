@@ -1,0 +1,7 @@
+// Used only by scan-dependencies.ps1: asks Gradle to write down the exact version of every library the app uses
+// (app/gradle.lockfile) so a scanner can check them. It changes nothing about the normal build.
+allprojects {
+    dependencyLocking {
+        lockAllConfigurations()
+    }
+}

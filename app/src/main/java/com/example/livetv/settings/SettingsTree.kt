@@ -38,6 +38,7 @@ object SettingsTree {
         Choice("User-Agent", "gen_user_agent", default = "default", options = listOf(
             "default" to "Default", "vlc" to "VLC", "exoplayer" to "ExoPlayer"
         )),
+        Action("Check for updates", "gen_update", subtitle = "See whether a newer version of Sloth TV is out"),
         Action("Back up data", "gen_backup"),
         Action("Restore data", "gen_restore"),
         Action("Backup passphrase", "gen_passphrase", subtitle = "Set or change the password that protects backup files (not your PIN)"),
@@ -159,7 +160,7 @@ object SettingsTree {
 
     private fun about() = Category("About", children = listOf(
         Info("App", "Sloth TV"),
-        Info("Version", "0.2.0"),
+        Info("Version", "1.0.0-beta5"),
         Info("Built from", "M3U · XMLTV · Xtream · Media3")
     ))
 }

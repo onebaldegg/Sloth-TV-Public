@@ -1157,6 +1157,8 @@ class SettingsActivity : OverlayActivity() {
                 withPinIfSet("Enter your PIN to restore a backup.") { chooseRestore() }
             } else if (node.id == "groups_show_all" || node.id == "groups_hide_all") {
                 setAllGroups(node.id == "groups_show_all")
+            } else if (node.id == "gen_update") {
+                UpdateUi.checkNow(this)
             } else if (node.id == "manage_groups") {
                 pushGroups()
             } else if (node.id == "edit_channels") {

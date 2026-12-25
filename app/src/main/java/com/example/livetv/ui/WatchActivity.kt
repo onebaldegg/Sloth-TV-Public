@@ -83,6 +83,7 @@ class WatchActivity : AppCompatActivity() {
         @Volatile private var instance: WatchActivity? = null
         @Volatile private var guideRequested = false
         @Volatile private var alarmsRestored = false
+        private var updateChecked = false
 
         /** Change channel behind the open guide without closing it. */
         fun tuneInPlace(url: String, title: String?, userAgent: String?) { instance?.tuneTo(url, title, userAgent) }
@@ -112,8 +113,21 @@ class WatchActivity : AppCompatActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
-        if (hasFocus && ::playerView.isInitialized && SetupGuide.takePending(this))
+        if (!hasFocus || !::playerView.isInitialized) return
+        // The setup guide goes first; a waiting update is asked about after it closes (never two menus at once).
+        if (SetupGuide.takePending(this))
             startActivity(Intent(this, SettingsActivity::class.java).putExtra(SettingsActivity.EXTRA_SETUP, true))
+        else offerUpdate()
+    }
+
+    /** A newer version found at start, asked about once the player is in front. */
+    private var pendingUpdate: com.example.livetv.update.Updater.Update? = null
+
+    private fun offerUpdate() {
+        val update = pendingUpdate ?: return
+        if (!hasWindowFocus() || isInPictureInPictureMode) return
+        pendingUpdate = null
+        UpdateUi.offer(this, update)
     }
 
     override fun onDestroy() {
@@ -326,6 +340,10 @@ class WatchActivity : AppCompatActivity() {
         controls = PlayerControls(this, findViewById(R.id.controlsLayer))
         instance = this
         com.example.livetv.recording.RecordingService.listeners.add(connectionWatch)
+        if (!updateChecked) {
+            updateChecked = true
+            UpdateUi.checkQuietly(this) { pendingUpdate = it; offerUpdate() }
+        }
         if (!alarmsRestored) {          // once per app start: alarms do not survive a force stop or an update
             alarmsRestored = true
             val app = applicationContext

@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.livetv"   // <-- rename to your own, e.g. com.yourname.livetv
         minSdk = 24                            // Android 7.0 — covers Shield TV comfortably
         targetSdk = 34
-        versionCode = 1
-        versionName = "0.2.0"
+        versionCode = 5
+        versionName = "1.0.0-beta5"
     }
 
     buildTypes {

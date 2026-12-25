@@ -41,5 +41,11 @@ Logins and keys are stored encrypted on your TV. The app connects to your playli
 lists on GitHub, to the public guide (EPG) files listed in Settings, and, only if you set up SLOTH, to the AI service
 you chose.
 
+## Updates
+The app can tell you when a newer version is released and install it without losing your settings. The installer from
+this project's [Releases](https://github.com/onebaldegg/Sloth-TV-Public/releases) page does this. A copy you build
+yourself is signed with your own key, so it does not check; to give your version updates, set your repository and key
+fingerprint in `app/src/main/java/com/example/livetv/update/Updater.kt`.
+
 ## License
 [MIT](LICENSE). Provided as is, without warranty.

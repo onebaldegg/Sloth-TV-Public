@@ -65,8 +65,10 @@ class CredentialStore(context: Context) {
     /** The ONLY thing that ends a session. Wipes the stored credentials entirely. */
     fun logout() {
         val keep = backupPassphrase
+        val keepUpdate = updateKey
         prefs.edit().clear().apply()
-        backupPassphrase = keep          // the backup passphrase is not part of the login
+        backupPassphrase = keep          // neither of these is part of the login
+        updateKey = keepUpdate
     }
 
     /** Passphrase that encrypts backup files, remembered (encrypted) so backing up needs no typing. */
@@ -74,7 +76,13 @@ class CredentialStore(context: Context) {
         get() = prefs.getString(KEY_BACKUP_PASS, null)
         set(v) { prefs.edit().apply { if (v == null) remove(KEY_BACKUP_PASS) else putString(KEY_BACKUP_PASS, v) }.apply() }
 
+    /** Read-only GitHub key for checking a private repository for updates. Entered on the TV; not part of backups. */
+    var updateKey: String?
+        get() = prefs.getString(KEY_UPDATE, null)
+        set(v) { prefs.edit().apply { if (v == null) remove(KEY_UPDATE) else putString(KEY_UPDATE, v) }.apply() }
+
     companion object {
+        private const val KEY_UPDATE = "update_key"
         private const val PREFS_NAME = "secure_credentials"
         private const val KEY_LOGGED_IN = "logged_in"
         private const val KEY_TYPE = "type"

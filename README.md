@@ -9,6 +9,15 @@ TV guide, favorites, search, multiview and picture-in-picture, recording (includ
 catch-up, movies and TV shows, parental controls, encrypted backups, and SLOTH, an optional assistant that uses your
 own AI key (Gemini, OpenAI or Anthropic).
 
+## Download the app
+No computer needed. On your TV:
+1. Install **Downloader** (by AFTVnews) from the Play Store.
+2. In Downloader, enter this address:
+   `https://github.com/onebaldegg/Sloth-TV-Public/releases/latest/download/SlothTV-app.slothtv.player.apk`
+3. When Android asks, allow Downloader to install unknown apps, then choose **Install**.
+
+The address always gives the newest version.
+
 ## Build it
 You need Android Studio or the Android SDK, and **JDK 21**. Keep the folder outside OneDrive or other synced folders.
 

@@ -12,7 +12,7 @@ own AI key (Gemini, OpenAI or Anthropic).
 ## Download the app
 No computer needed. On your TV:
 1. Install **Downloader** (by AFTVnews) from the Play Store.
-2. In Downloader, enter this address:
+2. In Downloader, enter the code **5627541**, or this address:
    `https://github.com/onebaldegg/Sloth-TV-Public/releases/latest/download/SlothTV-app.slothtv.player.apk`
 3. When Android asks, allow Downloader to install unknown apps, then choose **Install**.
 

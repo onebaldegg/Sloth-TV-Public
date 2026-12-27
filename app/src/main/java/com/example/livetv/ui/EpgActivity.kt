@@ -283,6 +283,34 @@ class EpgActivity : OverlayActivity() {
      * long-click) because a TV remote's held key arrives as repeated key-downs, which is reliable.
      * The key-up that ends the hold is swallowed so it doesn't also tune the channel.
      */
+    // Tablet build: swipe right for the groups (again for the main menu), swipe left to return to the guide.
+    private var swipeX = 0f
+    private var swipeY = 0f
+    private var swipeScroll = 0            // where the guide's timeline was when the swipe began
+    private var swipeFromEdge = false     // began on the channel names, or with the guide already at its start
+
+    override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
+        if (event.actionMasked == android.view.MotionEvent.ACTION_DOWN) {
+            swipeX = event.x
+            swipeY = event.y
+            swipeScroll = scrollSync.scrollX
+            swipeFromEdge = panelState > 0 || event.x < window.decorView.width * 0.3f || scrollSync.scrollX == 0
+        } else if (event.actionMasked == android.view.MotionEvent.ACTION_UP) {
+            val dx = event.x - swipeX
+            val wide = kotlin.math.abs(dx) > dp(70) && kotlin.math.abs(dx) > 2 * kotlin.math.abs(event.y - swipeY)
+            val open = wide && dx > 0 && swipeFromEdge && panelState < 2
+            val close = wide && dx < 0 && panelState > 0
+            if (open || close) {
+                // Cancel the press underneath, so the swipe does not also choose what it started on.
+                event.action = android.view.MotionEvent.ACTION_CANCEL
+                super.dispatchTouchEvent(event)
+                if (open) setPanelState(panelState + 1) else enterGuide()
+                epgGrid.post { timeHeaderScroll.scrollTo(swipeScroll, 0) }   // the swipe must not move the time
+                return true
+            }
+        }
+        return super.dispatchTouchEvent(event)
+    }
     override fun dispatchKeyEvent(event: android.view.KeyEvent): Boolean {
         if (movingAt >= 0) { moveKey(event); return true }
         if (movingGroup != null) { groupMoveKey(event); return true }
@@ -1260,7 +1288,7 @@ class EpgActivity : OverlayActivity() {
             hyphenationFrequency = android.text.Layout.HYPHENATION_FREQUENCY_NONE
             background = cellBackground()
             isFocusable = true
-            isFocusableInTouchMode = true
+            isFocusableInTouchMode = false
         }
 
         private fun cellParams(widthPx: Int) =

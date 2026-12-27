@@ -379,7 +379,7 @@ class MainActivity : OverlayActivity() {
             holder.itemView.setOnClickListener { onClick(channel) }
             holder.itemView.setOnLongClickListener { onToggleFavorite(channel); true }
             holder.itemView.isFocusable = true
-            holder.itemView.isFocusableInTouchMode = true
+            holder.itemView.isFocusableInTouchMode = false
         }
 
         override fun getItemCount() = items.size

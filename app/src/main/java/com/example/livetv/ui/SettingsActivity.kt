@@ -1269,7 +1269,7 @@ class SettingsActivity : OverlayActivity() {
 
             holder.itemView.setOnClickListener { onRowClick(node, holder.bindingAdapterPosition) }
             holder.itemView.isFocusable = true
-            holder.itemView.isFocusableInTouchMode = true
+            holder.itemView.isFocusableInTouchMode = false
         }
 
         override fun getItemCount() = items.size

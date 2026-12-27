@@ -236,7 +236,7 @@ class VodActivity : OverlayActivity() {
             h.plot.text = r.plot.orEmpty(); h.plot.visibility = if (r.plot.isNullOrBlank()) View.GONE else View.VISIBLE
             if (r.image.isNullOrBlank()) { h.poster.dispose(); h.poster.setImageDrawable(null) } else h.poster.load(r.image)
             h.itemView.isFocusable = true
-            h.itemView.isFocusableInTouchMode = true
+            h.itemView.isFocusableInTouchMode = false
             h.itemView.setOnClickListener { r.onClick() }
         }
 

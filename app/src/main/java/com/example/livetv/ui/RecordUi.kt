@@ -55,7 +55,7 @@ object RecordUi {
             setSelection(selected)
             id = View.generateViewId()
             isFocusable = true
-            isFocusableInTouchMode = true        // so it is highlighted as soon as the dialog opens
+            isFocusableInTouchMode = false        // so it is highlighted as soon as the dialog opens
             background = android.graphics.drawable.StateListDrawable().apply {
                 addState(intArrayOf(android.R.attr.state_focused), GradientDrawable().apply {
                     setColor(0x33FFFFFF); setStroke(dp(2), 0xFFFFFFFF.toInt()); cornerRadius = dp(8).toFloat()

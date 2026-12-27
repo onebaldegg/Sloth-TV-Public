@@ -158,7 +158,7 @@ class PlayerControls(private val host: WatchActivity, private val layer: FrameLa
         val radius = dp(12).toFloat()
         val box = FrameLayout(host).apply {
             isFocusable = true
-            isFocusableInTouchMode = true
+            isFocusableInTouchMode = false
             layoutParams = LinearLayout.LayoutParams(dp(104), dp(heightDp)).apply { marginEnd = dp(8) }
             clipToOutline = true
             outlineProvider = object : android.view.ViewOutlineProvider() {
@@ -230,7 +230,7 @@ class PlayerControls(private val host: WatchActivity, private val layer: FrameLa
             orientation = LinearLayout.VERTICAL
             gravity = if (isChannel) Gravity.CENTER_HORIZONTAL else Gravity.CENTER
             isFocusable = true
-            isFocusableInTouchMode = true
+            isFocusableInTouchMode = false
             background = if (card) palette.cardBackground(dp(12).toFloat()) else palette.rowBackground(dp(12).toFloat())
             setPadding(dp(5), dp(5), dp(5), dp(3))
             layoutParams = LinearLayout.LayoutParams(dp(width), dp(heightDp)).apply { marginEnd = dp(8) }

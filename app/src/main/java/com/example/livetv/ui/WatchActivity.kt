@@ -338,6 +338,7 @@ class WatchActivity : AppCompatActivity() {
         playerView = findViewById(R.id.playerView)
         playerView.useController = false          // OK opens the menu overlay; transport bar comes next
         controls = PlayerControls(this, findViewById(R.id.controlsLayer))
+        setUpTouch()
         instance = this
         com.example.livetv.recording.RecordingService.listeners.add(connectionWatch)
         if (!updateChecked) {
@@ -356,6 +357,33 @@ class WatchActivity : AppCompatActivity() {
         }
     }
 
+    /** Tablet build: the video answers to touch (see TabletTouch). */
+    private fun setUpTouch() {
+        val surface = playerView.parent as android.view.View
+        val touch = TabletTouch(surface,
+            onTap = {
+                when {
+                    controls.isShowing -> controls.hide()
+                    isVod() -> controls.showPlayback()
+                    else -> controls.showQuick()
+                }
+            },
+            onDoubleTap = { controls.showTransport() },
+            onHold = { openMenu() },
+            onSwipe = { dx, dy ->
+                val p = player
+                if (controls.isShowing) controls.hide()
+                else if (isVod()) {
+                    if (dx != 0 && p != null) {
+                        monitor.onSkip()
+                        p.seekTo((p.currentPosition + dx * 30_000L).coerceAtLeast(0))
+                        controls.showPlayback()
+                    }
+                } else if (dy != 0) zap(dy) else previousChannel()
+            })
+        playerView.setOnTouchListener(touch)
+        surface.setOnTouchListener(touch)
+    }
     private var menuShownOnce = false
 
     override fun onStart() {

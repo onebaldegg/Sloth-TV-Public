@@ -78,7 +78,7 @@ class SidePanel(private val activity: Activity, private val title: String, priva
             val box = LinearLayout(activity).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
-                isFocusable = true; isFocusableInTouchMode = true; isClickable = true
+                isFocusable = true; isFocusableInTouchMode = false; isClickable = true
                 background = palette.rowBackground(dp(8).toFloat())
                 setPadding(dp(14), dp(7), dp(14), dp(7))
                 alpha = if (row.dimmed) 0.55f else 1f

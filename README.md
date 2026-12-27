@@ -1,6 +1,6 @@
 # Sloth TV
 
-An open source TV player for Android TV, such as the Nvidia Shield. It plays **your own** playlists (M3U or Xtream
+An open source TV player for Android TV, such as the Nvidia Shield. It also works by touch on tablets (tried on one Onn tablet). It plays **your own** playlists (M3U or Xtream
 Codes). **No channels, playlists or subscriptions are included**, and none are provided. Only add services you have the
 right to use.
 

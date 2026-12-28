@@ -12,8 +12,8 @@ android {
         applicationId = "com.example.livetv"   // <-- rename to your own, e.g. com.yourname.livetv
         minSdk = 24                            // Android 7.0 — covers Shield TV comfortably
         targetSdk = 34
-        versionCode = 6
-        versionName = "1.0.0-beta6"
+        versionCode = 7
+        versionName = "1.0.0-beta7"
     }
 
     buildTypes {
@@ -52,6 +52,7 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:$media3")
     implementation("androidx.media3:media3-exoplayer-hls:$media3")      // HLS / .m3u8 streams
     implementation("androidx.media3:media3-ui:$media3")
+    implementation(files("libs/ffmpeg-decoder.aar"))     // Dolby Digital sound; see third_party/ffmpeg
 
     implementation("androidx.core:core-ktx:1.13.1")
     implementation("androidx.appcompat:appcompat:1.7.0")

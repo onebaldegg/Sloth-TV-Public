@@ -1057,6 +1057,8 @@ class WatchActivity : AppCompatActivity() {
         val softAudio = PlaybackSettings.softwareAudio(this, url)
         val renderers = androidx.media3.exoplayer.DefaultRenderersFactory(this)
             .setEnableDecoderFallback(true)
+            // the device's own decoders first; FFmpeg (app/libs) only takes what they cannot play
+            .setExtensionRendererMode(androidx.media3.exoplayer.DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)
             .setMediaCodecSelector { mime, secure, tunneling ->
                 val found = androidx.media3.exoplayer.mediacodec.MediaCodecSelector.DEFAULT.getDecoderInfos(mime, secure, tunneling)
                 val soft = (softVideo && mime.startsWith("video/")) || (softAudio && mime.startsWith("audio/"))

@@ -160,7 +160,8 @@ object SettingsTree {
 
     private fun about() = Category("About", children = listOf(
         Info("App", "Sloth TV"),
-        Info("Version", "1.0.0-beta6"),
+        Info("Version", "1.0.0-beta7"),
+        Info("Dolby audio decoder", "FFmpeg, LGPL 2.1"),
         Info("Built from", "M3U · XMLTV · Xtream · Media3")
     ))
 }

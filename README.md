@@ -58,3 +58,4 @@ fingerprint in `app/src/main/java/com/example/livetv/update/Updater.kt`.
 
 ## License
 [MIT](LICENSE). Provided as is, without warranty.
+Dolby sound is decoded by FFmpeg (LGPL 2.1 or later): see [third_party/ffmpeg](third_party/ffmpeg/README.md).

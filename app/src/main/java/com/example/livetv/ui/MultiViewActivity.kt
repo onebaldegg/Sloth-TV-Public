@@ -192,7 +192,8 @@ class MultiViewActivity : AppCompatActivity() {
         else ProgressiveMediaSource.Factory(http).createMediaSource(item)
         // Smaller buffers than the single-channel player: up to four of these run at once.
         val load = DefaultLoadControl.Builder().setBufferDurationsMs(8_000, 20_000, 1_500, 3_000).build()
-        val player = ExoPlayer.Builder(this).setLoadControl(load).build()
+        val player = ExoPlayer.Builder(this, androidx.media3.exoplayer.DefaultRenderersFactory(this)
+            .setExtensionRendererMode(androidx.media3.exoplayer.DefaultRenderersFactory.EXTENSION_RENDERER_MODE_ON)).setLoadControl(load).build()
         pane.player = player
         player.addListener(object : Player.Listener {
             private var played = false

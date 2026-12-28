@@ -290,6 +290,7 @@ class EpgActivity : OverlayActivity() {
     private var swipeFromEdge = false     // began on the channel names, or with the guide already at its start
 
     override fun dispatchTouchEvent(event: android.view.MotionEvent): Boolean {
+        if (MoveBar.showing(this)) return super.dispatchTouchEvent(event)     // no swiping in the middle of a move
         if (event.actionMasked == android.view.MotionEvent.ACTION_DOWN) {
             swipeX = event.x
             swipeY = event.y
@@ -458,7 +459,7 @@ class EpgActivity : OverlayActivity() {
         // Hold OK on a menu button to move or hide it.
         for ((id, view) in listOf("sloth" to R.id.navAssistant, "tv" to R.id.navGuide, "movies" to R.id.navMovies,
             "shows" to R.id.navShows, "recordings" to R.id.navRecordings, "settings" to R.id.navSettings))
-            findViewById<View>(view).setTag(R.id.tag_long_press, Runnable { mainMenu.arrange(id) })
+            findViewById<View>(view).onHold { mainMenu.arrange(id) }
         mainMenu.apply()
         styled(R.id.navAssistant) { startActivity(Intent(this, AssistantActivity::class.java)) }
         styled(R.id.navGuide) { epgGrid.requestFocus() }.isSelected = true
@@ -624,6 +625,7 @@ class EpgActivity : OverlayActivity() {
         detailDesc.text = ""
         detailProgress.visibility = View.INVISIBLE
         showMovingGroup()
+        MoveBar.show(this, moving = { movingGroup != null }) { movingGroup?.let { groupList.findViewWithTag<View>(it) } }
     }
 
     /** Highlights the group being moved, with arrows to show that it is. */
@@ -682,6 +684,13 @@ class EpgActivity : OverlayActivity() {
         detailDesc.text = ""
         detailProgress.visibility = View.INVISIBLE
         focusRow(index)
+        MoveBar.show(this, moving = { movingAt >= 0 }) { epgGrid.findViewHolderForAdapterPosition(movingAt)?.itemView }
+    }
+
+    /** The move's instructions go; by touch no highlight comes along to replace them. */
+    private fun clearMoveHeading() {
+        detailTitle.text = ""
+        detailMeta.text = ""
     }
 
     /** While moving, the remote does only that. */
@@ -707,12 +716,14 @@ class EpgActivity : OverlayActivity() {
                     val usual = usualRows(guide!!, selectedGroup).map { it.channel.streamUrl }
                     if (moved == usual) order.clear(this, selectedGroup) else order.save(this, selectedGroup, moved)
                     movingAt = -1
+                    clearMoveHeading()
                     reshow(url)
                     Toast.makeText(this, "Moved", Toast.LENGTH_SHORT).show()
                 }
             android.view.KeyEvent.KEYCODE_BACK -> if (!down) {
                 val url = adapter.rows[movingAt].channel.streamUrl
                 movingAt = -1
+                clearMoveHeading()
                 reshow(url)                                  // nothing was saved: it goes back
             }
         }
@@ -1324,7 +1335,7 @@ class EpgActivity : OverlayActivity() {
             layoutParams = cellParams(segment.right - segment.left)
             setOnFocusChangeListener { _, has -> if (has) { queueDetail(row.channel, program) } }
             setOnClickListener { play(row.channel) }
-            setTag(R.id.tag_long_press, Runnable { programMenu(row, program) })   // OK held → record / remind
+            onHold { programMenu(row, program) }   // OK or a finger held → record / remind
             markCell(this, row.channel.streamUrl, segment.left, segment.right)
         }
 

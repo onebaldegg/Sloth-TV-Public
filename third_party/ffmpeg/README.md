@@ -17,6 +17,7 @@ The matching source (that FFmpeg commit plus these build files) is attached to e
 
 ## Rebuild or replace it
 `ANDROID_HOME=C:/path/to/Sdk bash build.sh` (see the top of the script for what it needs), then build the app. You
+The build also remakes `SlothTV-ffmpeg-source.tar.gz` (`pack-source.sh`), so it matches what was built.
 may change FFmpeg and rebuild the app with your own copy.
 
 Dolby formats can be covered by patents in some places. Check before selling an app that includes this.

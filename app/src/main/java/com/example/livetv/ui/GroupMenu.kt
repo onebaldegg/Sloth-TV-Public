@@ -226,7 +226,7 @@ object GroupMenu {
                 }
                 val group = e.key.substringAfter(SEP, "")
                 if (!e.header && group != ALL && group != FAVORITES && e.key.substringBefore(SEP).isNotEmpty()) {
-                    if (onHold != null) setTag(com.example.livetv.R.id.tag_long_press, Runnable { onHold(e.key, e.label) })
+                    if (onHold != null) onHold { onHold(e.key, e.label) }
                 }
                 setOnClickListener {
                     if (e.header) {

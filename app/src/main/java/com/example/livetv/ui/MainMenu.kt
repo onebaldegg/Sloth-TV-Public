@@ -47,6 +47,7 @@ class MainMenu(private val activity: Activity, private val buttonIds: Map<String
             moving = id
             before = MenuLayouts.load(activity)
             view(id).post { view(id).requestFocus() }
+            MoveBar.show(activity, moving = { moving != null }) { view(id) }
             Toast.makeText(activity, "Up or Down to move it, OK to put it there, Back to cancel", Toast.LENGTH_LONG).show()
         },
         changed = { focus ->

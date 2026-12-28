@@ -108,7 +108,7 @@ class MainActivity : OverlayActivity() {
             startActivity(Intent(this, AssistantActivity::class.java))
         }
         for ((id, view) in menuIds)
-            findViewById<View>(view).setTag(com.example.livetv.R.id.tag_long_press, Runnable { mainMenu.arrange(id) })
+            findViewById<View>(view).onHold { mainMenu.arrange(id) }
         mainMenu.apply()
         wireSearch()
         applyTheme()

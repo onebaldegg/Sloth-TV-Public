@@ -397,6 +397,9 @@ class SettingsActivity : OverlayActivity() {
                 placing = false
                 orderBefore = com.example.livetv.data.PlaylistOrder.saved(this)
                 showMoving()
+                MoveBar.show(this, moving = { movingPlaylist != null }) {
+                    list.findViewHolderForAdapterPosition(plList().indexOfFirst { it.id == id } + 1)?.itemView
+                }
             }
             .show()
     }
@@ -466,7 +469,7 @@ class SettingsActivity : OverlayActivity() {
             buildList {
                 val canMove = l.size > 1 && com.example.livetv.data.PlaylistOrder.isManual(this@SettingsActivity)
                 add(SettingNode.Header("Your playlists (${l.size} of ${com.example.livetv.data.PlaylistStore.MAX})" +
-                    if (canMove) "  \u2022  hold OK to move one" else ""))
+                    if (canMove) "  \u2022  hold OK (or press and hold) to move one" else ""))
                 l.forEach { p ->
                     add(SettingNode.Action(p.name, "pl::${p.id}",
                         subtitle = listOf(p.typeLabel, if (p.enabled) "" else "disabled",
@@ -1267,6 +1270,14 @@ class SettingsActivity : OverlayActivity() {
                 holder.toggle.visibility = View.GONE
             }
 
+            // Rows are reused, so a row that is not a playlist must lose an earlier one's hold.
+            val held = (node as? SettingNode.Action)?.id?.takeIf { it.startsWith("pl::") }?.removePrefix("pl::")
+            if (held != null) holder.itemView.onHold { playlistHeld(held) }
+            else {
+                holder.itemView.setTag(com.example.livetv.R.id.tag_long_press, null)
+                holder.itemView.setOnLongClickListener(null)
+                holder.itemView.isLongClickable = false
+            }
             holder.itemView.setOnClickListener { onRowClick(node, holder.bindingAdapterPosition) }
             holder.itemView.isFocusable = true
             holder.itemView.isFocusableInTouchMode = false

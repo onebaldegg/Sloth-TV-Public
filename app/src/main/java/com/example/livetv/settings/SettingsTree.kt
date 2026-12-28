@@ -76,7 +76,7 @@ object SettingsTree {
         Choice("User interface transparency, %", "app_ui_transparency", default = "30", options = listOf(
             "0" to "0", "10" to "10", "30" to "30", "50" to "50", "70" to "70", "90" to "90"
         )),
-        Action("Reset button layout", "layout_reset", subtitle = "Hold OK on a menu button to move or hide it")
+        Action("Reset button layout", "layout_reset", subtitle = "Hold OK (or press and hold) on a menu button to move or hide it")
     ))
 
     private fun tvGuideAppearance() = Category("TV guide", children = listOf(
@@ -160,7 +160,7 @@ object SettingsTree {
 
     private fun about() = Category("About", children = listOf(
         Info("App", "Sloth TV"),
-        Info("Version", "1.0.0-beta7"),
+        Info("Version", "1.0.0-beta8"),
         Info("Dolby audio decoder", "FFmpeg, LGPL 2.1"),
         Info("Built from", "M3U · XMLTV · Xtream · Media3")
     ))

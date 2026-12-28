@@ -57,3 +57,4 @@ echo "android.useAndroidX=true" > "$M/gradle.properties"
 mkdir -p "$HERE/../../app/libs"
 cp "$M/build/outputs/aar/ffmpeg-decoder-release.aar" "$HERE/../../app/libs/ffmpeg-decoder.aar"
 echo "made app/libs/ffmpeg-decoder.aar"
+bash "$HERE/pack-source.sh"     # the matching source, to publish with the app

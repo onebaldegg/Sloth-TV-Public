@@ -732,7 +732,7 @@ class PlayerControls(private val host: WatchActivity, private val layer: FrameLa
         }
         for (id in ids) for (v in tilesFor(id, quick)) {
             v.tag = id
-            if (!host.isPlayingVod()) v.setTag(R.id.tag_long_press, Runnable { arrange(area, id) })
+            if (!host.isPlayingVod()) v.onHold { arrange(area, id) }
             tileRow.addView(v)
         }
         // The first menu does not wrap round: it begins and ends at its two ends. The second does.
@@ -830,6 +830,9 @@ class PlayerControls(private val host: WatchActivity, private val layer: FrameLa
                 hintView.visibility = View.VISIBLE
                 hintView.text = "\u25C0 \u25B6  move it      OK  put it there      Back  cancel"
                 handler.removeCallbacks(autoHide)
+                MoveBar.show(host, sideways = true, moving = { moving != null }) {
+                    (0 until tileRow.childCount).map { tileRow.getChildAt(it) }.firstOrNull { it.tag == id }
+                }
             },
             changed = { focus -> redraw(focus) },
             closed = { if (moving == null) restartAutoHide() else handler.removeCallbacks(autoHide) })

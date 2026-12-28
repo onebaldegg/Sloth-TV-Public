@@ -153,6 +153,9 @@ class MultiViewActivity : AppCompatActivity() {
         }
         frame.addView(tag, FrameLayout.LayoutParams(-2, -2, Gravity.BOTTOM or Gravity.START).apply { setMargins(dp(8), 0, dp(8), dp(8)) })
         val pane = Pane(frame, view, border, tag, message)
+        // By touch: tap a screen to choose it; tap it again, or press and hold, for its menu.
+        view.setOnClickListener { val i = panes.indexOf(pane); if (i == selected) menu() else { select(i); showBanner() } }
+        view.setOnLongClickListener { select(panes.indexOf(pane)); menu(); true }
         panes += pane
         root.addView(frame, root.childCount - 1)          // keep the banner on top
         return pane
